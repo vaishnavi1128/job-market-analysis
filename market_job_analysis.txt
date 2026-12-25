@@ -1,0 +1,21 @@
+use project_job_market_analysis;
+SHOW TABLES;
+SELECT *
+FROM Market;
+SELECT COUNT(*) AS Total_Records
+FROM Market;
+DESCRIBE Market;
+SELECT *
+FROM Market
+LIMIT 10;
+SELECT
+    COUNT(*) AS Total_Records,
+    SUM(CASE WHEN `Salary_Estimate` = '-1' THEN 1 ELSE 0 END) AS Missing_Salary
+FROM Market;
+SELECT DISTINCT `Salary_Estimate`
+FROM Market
+LIMIT 10;
+SHOW COLUMNS FROM Market;
+SELECT COUNT(*) AS Total_Rows,
+       COUNT(DISTINCT `Job_Title`) AS Unique_Job_Titles
+FROM Market;
